@@ -1,0 +1,39 @@
+name: Android Tool Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-tools:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Java Version
+        run: |
+          java -version
+          javac -version
+
+      - name: Android SDK Info
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+
+      - name: ADB Version
+        run: |
+          adb version
+
+      - name: SDK Manager Version
+        run: |
+          sdkmanager --version || true
+
+      - name: Installed SDK Packages
+        run: |
+          sdkmanager --list | head -100 || true
+
+      - name: Gradle Version
+        run: |
+          gradle -v || true
+
+      - name: Environment Variables
+        run: |
+          env | sort
